@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Levante</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFC845' d='M16 0h24v8H16z'/%3E%3Cpath fill='%23FFA347' d='M8 8h40v8H8z'/%3E%3Cpath fill='%23F9725B' d='M0 16h56v8H0z'/%3E%3Cpath fill='%23F0546A' d='M0 24h56v8H0zM16 48h24v8H16z'/%3E%3Cpath fill='%231EA4A8' d='M0 40h56v8H0z'/%3E%3Cpath fill='%230D5F8F' d='M0 48h16v8H0zM40 48h16v8H40z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a model launch page in the spirit of a big lab's site, but for a student project
+   IDEA the page is a ruled grid of cells, like a pixel canvas, with the Sea sunrise logo's blocks stacked at its edges
+   PICTURE hero: big centered headline over pixel blocks, a little boat on the sea strip and wind streaks blowing west
+   COLOUR warm off-white or night ground, fine rules; logo sunset ramp gold > apricot > orange > coral, sea teal and deep blue
+   TYPE Inter Tight 500 display + Inter text
+   LAYOUT laptop: ruled nav cells, centered hero, fact strip, tabbed section, score cells, dark band, pixel footer; phone: same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#121016);--ink:light-dark(#17131f,#f5f1ea);--mut:light-dark(#625b6c,#aea6b9);--line:light-dark(#e4e0d8,#2c2733);--soft:light-dark(#f2efe8,#1a1620);--gold:#FFC845;--apr:#FFA347;--org:#F9725B;--cor:#F0546A;--teal:#1EA4A8;--deep:#0D5F8F;--dk:#17131f;--lt:#f5f1ea}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,7vw,96px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:24px;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.frame{max-width:1440px;margin-inline:auto;border-inline:1px solid var(--line)}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.rule{border-top:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .frame{display:flex;align-items:stretch;height:52px}
+nav a{display:flex;align-items:center;padding:0 18px;text-decoration:none;border-right:1px solid var(--line);font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav .logo{padding-left:max(16px,env(safe-area-inset-left,0px))}
+nav .logo svg{height:22px;width:auto;display:block;color:var(--ink)}
+nav .sp{flex:1}
+nav .cta{background:var(--ink);color:var(--bg);border-right:0;border-left:1px solid var(--line);gap:10px}
+nav .cta:hover{background:var(--ink);opacity:.88}
+.hero{position:relative;height:clamp(560px,86svh,800px);overflow:hidden}
+.hero .art{position:absolute;inset:0}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding-bottom:clamp(90px,14vh,150px)}
+.hero h1{max-width:13ch}
+.hero h1 svg{height:.72em;width:auto;vertical-align:-.04em;margin-inline:.08em}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:6px 14px 6px 6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;text-decoration:none;font-weight:500}
+.chip svg{width:36px;height:36px;border-radius:8px;background:var(--dk);padding:6px;display:block}
+.chip:hover{border-color:var(--ink)}
+.strip{display:flex;overflow:hidden}
+.strip .run{display:flex;flex:none;animation:slide 40s linear infinite}
+.strip .cell{flex:none;width:clamp(200px,20vw,280px);height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line);text-align:center;padding:0 16px}
+.strip b{font:500 26px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.strip span{font-size:14px;color:var(--mut)}
+@keyframes slide{to{transform:translateX(-100%)}}
+.state{padding-block:clamp(64px,10vw,140px);text-align:center;display:grid;justify-items:center;gap:18px}
+.state p{color:var(--mut);max-width:36em;font-size:18px}
+.tabs{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr)}
+.tablist{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tablist button{font:500 16px Inter,sans-serif;color:var(--mut);background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:18px max(4vw,16px);min-height:56px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.tablist button[aria-selected=true]{color:var(--ink);background:var(--soft)}
+.tablist button[aria-selected=true]::after{content:"";width:10px;height:10px;background:var(--org)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:520px}
+.panel .txt{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
+.panel .txt p{color:var(--mut)}
+.panel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+.panel dt{color:var(--mut)}
+.panel dd{margin:0;font-weight:500}
+.glow{position:relative;overflow:hidden;min-height:280px}
+.glow i{position:absolute;inset:-20%;filter:blur(48px);display:block}
+.glow .tag{position:absolute;left:20px;bottom:20px;font:500 clamp(40px,6vw,88px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--dk)}
+.prompts{display:grid;gap:8px;margin-top:4px}
+.prompts button{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:10px 14px;min-height:44px;cursor:pointer;text-align:left;border-radius:8px}
+.prompts button[aria-pressed=true]{border-color:var(--ink)}
+.outs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;position:absolute;inset:0}
+.out{display:flex;align-items:flex-end;padding:18px;font:500 22px "Inter Tight",sans-serif;letter-spacing:-.02em;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);color:var(--mut);transition:background .3s,color .3s;background:var(--bg)}
+.out.on{color:var(--dk)}
+.out small{display:block;font:400 13px Inter,sans-serif;letter-spacing:0;margin-top:4px}
+.why{font-size:15px;color:var(--ink);min-height:3em}
+.note{font-size:13px;color:var(--mut)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-block:clamp(40px,5vw,64px) 28px}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.3fr)}
+.sc{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-height:300px}
+.sc .nm{font-weight:600;display:flex;align-items:center;gap:10px}
+.sc .nm::before{content:"";width:12px;height:12px;background:var(--c)}
+.sc .big{font:500 clamp(48px,5vw,72px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;margin-top:auto}
+.sc .big small{font-size:.4em;color:var(--mut);letter-spacing:0}
+.sc .d{font-size:14px;color:var(--mut)}
+.bars{display:grid;gap:5px}
+.bar{height:10px;background:var(--soft);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;display:block}
+.bar.b i{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.quote{background:var(--cor);color:var(--dk);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.quote p{font:500 clamp(24px,2.4vw,34px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.quote span{font-size:14px;font-weight:500}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mut);flex-wrap:wrap;padding-block:16px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--c)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ph{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.ph:last-child,.sc:last-child{border-right:0}
+.ph .d{font-size:14px;color:var(--mut)}
+.ph b{font:500 22px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ph p{font-size:15px;color:var(--mut)}
+.ph.now{background:var(--soft)}
+.ph.now .d{color:var(--cor);font-weight:600}
+.deep{background:var(--dk);color:var(--lt)}
+:root[data-theme=dark] .deep{background:#1d1826}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .deep{background:#1d1826}}
+.deep .frame{border-color:#2f2839}
+.deep h2{padding-block:clamp(40px,5vw,64px) 32px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2f2839}
+.col{padding:28px clamp(16px,2.4vw,32px) 36px;border-right:1px solid #2f2839;display:flex;flex-direction:column;gap:14px}
+.col:last-child{border-right:0}
+.col p{color:#c9c1d4}
+.col h3{display:flex;align-items:center;gap:10px}
+.col h3::before{content:"";width:12px;height:12px;background:var(--c)}
+.term{background:#0b0910;border:1px solid #2f2839;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;margin-top:auto}
+.term pre{margin:0;padding:14px 16px}
+.term .p{color:var(--apr)}.term .c{color:#8d849b}.term .t{color:var(--teal)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:auto}
+.figs b{display:block;font:500 40px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--gold);white-space:nowrap}
+.figs span{font-size:14px;color:#c9c1d4}
+footer .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+footer .fc{padding:28px max(2vw,16px) 36px;border-right:1px solid var(--line);font-size:15px}
+footer .fc:last-child{border-right:0}
+footer h4{margin:0 0 12px;font-size:14px;color:var(--mut);font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a{text-decoration:none}
+footer ul a:hover{text-decoration:underline}
+.base{position:relative;height:clamp(180px,22vw,260px);overflow:hidden}
+.base svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:14px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){nav .hide{display:none}.tabs{grid-template-columns:minmax(0,1fr)}.tablist{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.tablist button{border-bottom:0;border-right:1px solid var(--line);flex:none;padding:14px 18px}.tablist button[aria-selected=true]::after{display:none}.scores{grid-template-columns:repeat(3,minmax(0,1fr))}.quote{grid-column:1/-1}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.ph:nth-child(2){border-right:0}.ph:nth-child(-n+2){border-bottom:1px solid var(--line)}.cols{grid-template-columns:minmax(0,1fr)}.col{border-right:0;border-bottom:1px solid #2f2839}}
+@media(max-width:640px){nav .cta span{display:none}.panel{grid-template-columns:minmax(0,1fr)}.panel .txt{border-right:0;border-bottom:1px solid var(--line)}.glow{min-height:320px}.scores{grid-template-columns:minmax(0,1fr)}.sc{border-right:0;border-bottom:1px solid var(--line);min-height:0}.phases{grid-template-columns:minmax(0,1fr)}.ph{border-right:0;border-bottom:1px solid var(--line)}footer .links{grid-template-columns:minmax(0,1fr)}footer .fc{border-right:0;border-bottom:1px solid var(--line)}.strip .cell{height:92px}.strip b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.strip .run{animation:none}.out{transition:none}}
+.flow-h{font-size:clamp(22px,2.2vw,30px);margin-bottom:clamp(16px,2vw,28px)}
+.flowart{width:100%}
+.flowart svg{display:block;width:100%;height:auto;overflow:visible}
+.flowart .fn{font:600 15px Inter,sans-serif}
+.flowart .fs{font:400 12px Inter,sans-serif}
+.flow-cap{margin:18px auto 0;max-width:60ch;min-height:3.2em;text-align:center;font-size:16px}
+.flow-cap .k{display:inline-block;padding:1px 8px;color:var(--dk);font-weight:600;white-space:nowrap}
+.flowart .fx{cursor:pointer}
+.flow-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.flow-dots button{position:relative;width:34px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.flow-dots button::before{content:"";position:absolute;left:0;right:0;top:9px;height:6px;background:var(--line)}
+.flow-dots button[aria-current=true]::before{background:var(--ink)}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(.4em)}}
+@keyframes pop{from{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@keyframes blinkB{0%{opacity:0}50%{opacity:1}}
+@keyframes hop{0%{transform:none}72%{transform:translateY(calc(var(--s)*-2))}79%{transform:none}86%{transform:translateY(calc(var(--s)*-2))}93%{transform:none}}
+@keyframes bob{0%{transform:none}25%{transform:translateY(var(--s))}50%{transform:translate(var(--s),var(--s))}75%{transform:translateX(var(--s))}}
+@keyframes sail{from{transform:translateX(calc(var(--dx)*-1))}}
+@keyframes flap{0%{transform:none}40%{transform:scaleX(.86)}70%{transform:scaleX(.93)}}
+@keyframes sweep{0%,100%{transform:rotate(-7deg);opacity:.14}50%{transform:rotate(9deg);opacity:.32}}
+@keyframes glim{0%{opacity:0}50%{opacity:.75}}
+@keyframes twk{50%{opacity:.15}}
+@keyframes drift{to{transform:translate(calc(var(--s)*10),calc(var(--s)*-2))}}
+@keyframes rise{from{transform:translateY(calc(var(--s)*12));opacity:0}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes pop2{from{transform:translateY(12px);opacity:0}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes nudge{50%{transform:translateX(3px)}}
+@keyframes show{from{visibility:hidden}}
+.a-hop{animation:hop 3.2s steps(1,end) infinite}
+.a-bob{animation:bob 2.6s steps(1,end) infinite}
+.a-sail{animation:sail 22s steps(40) infinite alternate}
+.a-flap{transform-box:fill-box;transform-origin:100% 50%;animation:flap .9s steps(1,end) infinite}
+.a-beam{transform-box:view-box;animation:sweep 5s steps(24) infinite}
+.a-glim{opacity:0;animation:glim 1.6s steps(1,end) infinite}
+.a-blink{animation:blink 1.1s steps(1,end) infinite}
+.a-twk{animation:twk 2.4s steps(1,end) infinite;animation-delay:var(--tw,0s)}
+.a-drift{animation:drift 14s steps(10) infinite alternate;animation-delay:var(--dl,0s)}
+.a-f1{animation:blink .5s steps(1,end) infinite}
+.a-f2{opacity:0;animation:blinkB .5s steps(1,end) infinite}
+.art.intro .rise{animation:rise .7s steps(5,end) backwards;animation-delay:var(--rd,0s)}
+@keyframes wordin{from{opacity:0;transform:translate3d(0,.3em,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes on{to{opacity:1}}
+.js .hero h1 .w{display:inline-block;opacity:0;will-change:transform,opacity}
+.js .hero h1 svg.ic rect{opacity:0}
+.js .hero .chip{opacity:0}
+.js .copy.go h1 .w{animation:wordin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*65ms)}
+.js .copy.go h1 svg.ic rect{animation:on 0s calc(var(--r)*60ms + .15s) both}
+.js .copy.go .chip{animation:wordin .5s cubic-bezier(.2,.7,.2,1) .6s both}
+.js .copy.done h1 .w{will-change:auto}
+.chip:hover svg{animation:nudge .5s steps(1,end) infinite}
+nav .cta svg{animation:nudge 1.6s steps(1,end) infinite}
+.strip:hover .run{animation-play-state:paused}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .sc .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s steps(14,end);transition-delay:calc(var(--i,0)*90ms + .25s)}
+.js .sc .bar:not(.b) i{transition-delay:calc(var(--i,0)*90ms + .7s)}
+.js .sc.in .bar i{transform:none}
+.prompts button{position:relative;overflow:hidden}
+.prompts.auto button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--org);transform-origin:left;animation:fill 3.4s linear forwards}
+.out.on span{animation:pop2 .45s steps(3,end)}
+.js .panel:not([hidden]) .txt>*{animation:up .5s cubic-bezier(.2,.7,.2,1) backwards}
+.js .panel:not([hidden]) .txt>:nth-child(2){animation-delay:.07s}
+.js .panel:not([hidden]) .txt>:nth-child(n+3){animation-delay:.14s}
+.glow .tag{animation:float 2.4s steps(1,end) infinite}
+.ph.now .d::before{content:"";display:inline-block;width:8px;height:8px;background:var(--cor);margin-right:8px;vertical-align:1px;animation:blink 1s steps(1,end) infinite}
+.term .cur{display:inline-block;width:.6em;height:1.15em;background:var(--apr);vertical-align:-.2em;margin-left:.35em;animation:blink 1s steps(1,end) infinite}
+.js .col.in .ln{animation:show 0s steps(1,end) backwards;animation-delay:calc(var(--i)*.4s + .5s)}
+.js .base .sun{transform:translateY(var(--rise));transition:transform 1.6s steps(7,end) .2s}
+.js .base.in .sun{transform:none}
+/* motion kit: reading progress, menu highlight, pixel lift, heading wipe */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;pointer-events:none;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC845 0 20%,#FFA347 0 40%,#F9725B 0 60%,#F0546A 0 80%,#1EA4A8 0) 0 0/100vw 100% no-repeat}
+nav a[aria-current]{background:var(--soft);box-shadow:inset 0 3px 0 var(--org)}
+@media(hover:hover){.lift{transition:transform .14s steps(2,end),box-shadow .14s steps(2,end)}.lift:hover{position:relative;z-index:2;transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--c,var(--gold));background:var(--lift-bg,var(--bg))}}
+.js .wipe{clip-path:inset(-15% 100% -25% 0);transition:clip-path .8s steps(12,end)}
+.js .wipe.in{clip-path:inset(-15% 0 -25% 0)}
+.ph{position:relative}
+.ph .pt{position:absolute;left:0;top:-1px;height:4px;width:100%;background:var(--c);transform-origin:left}
+.ph.now .pt{width:55%}
+.ph.now .pt::after{content:"";position:absolute;right:-8px;top:0;width:4px;height:4px;background:var(--c);animation:blink 1s steps(1,end) infinite}
+.js .ph:not(.in) .pt{transform:scaleX(0)}
+.js .ph .pt{transition:transform .6s steps(8,end);transition-delay:calc(var(--i,0)*.35s + .25s)}
+.ph.now{--lift-bg:var(--soft)}.col{--lift-bg:var(--dk)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<nav>
+  <div class="frame">
+    <a class="logo" href="#top" aria-label="Levante home"><svg class="wm" role="img" aria-label="Levante"></svg></a>
+    <a class="hide" href="#how">How it works</a>
+    <a class="hide" href="#progress">Results</a>
+    <a class="hide" href="#more">Harness</a>
+    <a class="hide" href="news.html">News</a>
+    <span class="sp"></span>
+    <a class="cta" href="#progress"><span>In development</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="6" width="8" height="2" fill="currentColor"/><rect x="8" y="4" width="2" height="2" fill="currentColor"/><rect x="8" y="8" width="2" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/></svg></a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="frame hero">
+    <div class="art" id="art" aria-hidden="true"></div>
+    <div class="copy pad">
+      <h1>Levante<svg class="ic" aria-hidden="true"></svg>routes every request to the right expert.</h1>
+      <a class="chip" href="news.html"><svg class="ic" aria-hidden="true"></svg>Read the technical report</a>
+    </div>
+  </div>
+</header>
+
+<section class="rule">
+  <div class="frame strip" aria-label="Levante at a glance" id="strip"></div>
+</section>
+
+<section class="rule" id="how">
+  <div class="frame pad state">
+    <h2>One base model.<br>Three specialised experts. Trained on free GPUs.</h2>
+    <p>Levante is a mixture-of-experts style agent built on Ministral 3 8B. A lightweight router classifies each request and activates a QLoRA expert for coding, tool use or math. It is an independent student project, trained entirely on free Kaggle GPUs, and remains in development.</p>
+  </div>
+  <div class="frame flow rule">
+    <div class="pad">
+      <h3 class="flow-h">How requests are routed</h3>
+      <div class="flowart" id="flow" role="img" aria-label="Your message goes to the router. The router switches on the coding, tools or math expert, or none, and the shared Ministral 3 8B base model writes the reply."></div>
+      <p class="flow-cap" id="flowcap"></p>
+      <div class="flow-dots" id="flowdots"></div>
+    </div>
+  </div>
+  <div class="frame tabs rule">
+    <div class="tablist" role="tablist" id="tablist"></div>
+    <div id="panels"></div>
+  </div>
+</section>
+
+<section class="rule" id="progress">
+  <div class="frame pad head">
+    <h2>Evaluation results</h2>
+    <p class="note">Correct answers on 200 held-out prompts per expert, against the base model on the same prompts.</p>
+  </div>
+  <div class="frame scores rule" id="scores"></div>
+  <div class="frame pad legend rule"><span style="--c:color-mix(in srgb,var(--ink) 25%,transparent)">Ministral 3 8B on its own</span><span style="--c:var(--org)">With the Levante expert</span></div>
+</section>
+
+<section class="deep" id="more">
+  <div class="frame">
+    <h2 class="pad">Technical details</h2>
+    <div class="cols">
+      <div class="col lift" style="--c:var(--teal)">
+        <h3>Agent harness</h3>
+        <p>A terminal client and a local web chat that work with any OpenAI-compatible server. File tools are scoped to your workspace, and shell commands require confirmation.</p>
+        <div class="term"><pre><span class="ln" style="--i:0"><span class="c"># no model needed, use the mock server</span>
+</span><span class="ln" style="--i:1"><span class="p">$</span> levante-mock --port 9999 &amp;
+</span><span class="ln" style="--i:2"><span class="p">$</span> levante --base-url http://127.0.0.1:9999/v1 --model mock
+</span><span class="ln" style="--i:3"><span class="t">levante</span> &gt; list files
+</span><span class="ln" style="--i:4"><span class="p">$</span> levante-web<span class="cur"></span></span></pre></div>
+      </div>
+      <div class="col lift" style="--c:var(--gold)">
+        <h3>Trained on free GPUs</h3>
+        <p>All training to date ran on Kaggle's free T4s, so each expert is a compact adapter on one shared base model.</p>
+        <div class="figs">
+          <div><b>8B</b><span>Ministral 3 base</span></div>
+          <div><b>16k</b><span>context goal</span></div>
+          <div><b>1,500</b><span>examples per expert</span></div>
+          <div><b>~18</b><span>tokens a second on one T4</span></div>
+        </div>
+      </div>
+      <div class="col lift" style="--c:var(--cor)">
+        <h3>About the name</h3>
+        <p>The levante is the east wind of the western Mediterranean, blowing in from the sunrise toward the Strait of Gibraltar.</p>
+        <p>The sun and sea in the logo, and the wind across this page, are drawn from it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="frame links">
+    <div class="fc"><h4>Levante</h4><ul><li><a href="#how">How it works</a></li><li><a href="#progress">Results</a></li><li><a href="#more">Harness</a></li><li><a href="news.html">News: Introducing Levante</a></li></ul></div>
+    <div class="fc"><h4>Built with</h4><ul><li>Ministral 3 8B</li><li>QLoRA adapters</li><li>Kaggle free T4 GPUs</li></ul></div>
+    <div class="fc"><h4>About</h4><ul><li>A student project by Extra</li><li>In development, nothing to download yet</li><li>Not affiliated with Mistral AI</li></ul></div>
+  </div>
+  <div class="frame base rule" id="base" aria-hidden="true"></div>
+  <div class="frame pad small rule"><span>Levante, 2026</span><span>The router examples on this page are illustrations.</span></div>
+</footer>
+
+<script>
+{
+const P={G:'#FFC845',A:'#FFA347',O:'#F9725B',C:'#F0546A',T:'#1EA4A8',D:'#0D5F8F'};
+const ICON=['..GGG..','.AAAAA.','OOOOOOO','CCCCCCC','.......','TTTTTTT','DDCCCDD'];
+const FONT={"L":["XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XXXXXXX","XXXXXXX"],"E":["XXXXXXX","XXXXXXX","XX.....","XX.....","XXXXXX.","XXXXXX.","XX.....","XX.....","XXXXXXX","XXXXXXX"],"V":["XX....XX","XX....XX","XX....XX","XX....XX","XX....XX",".XX..XX.",".XX..XX.","..XXXX..","..XXXX..","...XX..."],"A":["..XXXX..",".XXXXXX.","XXX..XXX","XX....XX","XX....XX","XXXXXXXX","XXXXXXXX","XX....XX","XX....XX","XX....XX"],"N":["XX....XX","XXX...XX","XXX...XX","XXXX..XX","XX.XX.XX","XX.XX.XX","XX..XXXX","XX...XXX","XX...XXX","XX....XX"],"T":["XXXXXXXX","XXXXXXXX","...XX...","...XX...","...XX...","...XX...","...XX...","...XX...","...XX...","...XX..."]};
+const icon=(c,ox,oy)=>{let r='';ICON.forEach((row,y)=>[...row].forEach((k,x)=>{if(k!=='.')r+=`<rect x="${ox+x*c}" y="${oy+y*c}" width="${c}" height="${c}" fill="${P[k]}"/>`}));return r};
+const sprite=(rows,pal,c,ox,oy)=>{let r='';rows.forEach((row,y)=>[...row].forEach((k,x)=>{if(pal[k])r+=`<rect x="${ox+x*c}" y="${oy+y*c}" width="${c}" height="${c}" fill="${pal[k]}"/>`}));return r};
+document.querySelectorAll('svg.wm').forEach(el=>{
+  let r=icon(8,0,0),x=76;
+  for(const ch of 'LEVANTE'){const g=FONT[ch];g.forEach((row,y)=>[...row].forEach((v,i)=>{if(v==='X')r+=`<rect x="${x+i*4}" y="${8+y*4}" width="4" height="4" fill="currentColor"/>`}));x+=g[0].length*4+8}
+  el.setAttribute('viewBox','0 0 336 56');el.setAttribute('shape-rendering','crispEdges');el.innerHTML=r;
+});
+document.querySelectorAll('svg.ic').forEach(el=>{el.setAttribute('viewBox','0 0 56 56');el.setAttribute('shape-rendering','crispEdges');el.innerHTML=icon(8,0,0)});
+
+const SP={"pal":{"K":"#17131F","W":"#FFF6DE","w":"#D9D2C7","g":"#9A93A3","R":"#F0546A","r":"#C23A55","O":"#F9725B","A":"#FFA347","G":"#FFC845","Y":"#FFE7A8","T":"#1EA4A8","D":"#0D5F8F","B":"#8A5A3C"},"lighthouse":["....KKKK....","...KRRRrK...","..KRRRRRrK..","..KKKKKKKK..","..KYGYYGYK..","..KYGYYGYK..",".KKKKKKKKKK.","..KWWWWWwK..","..KWWWWWwK..","..KRRRRRrK..","..KRRRRRrK..","..KWWKKWwK..","..KWWKKWwK..",".KRRRRRRRrK.",".KRRRRRRRrK.",".KWWWWWWWwK.",".KWWWWWWWwK.",".KRRRRRRRrK.",".KRRRRRRRrK.","KWWWWKKWWWwK","KWWWKBBKWWwK","KWWWKBBKWWwK","KKKKKKKKKKKK"],"kite":[".....K.....","....KGK....","...KGGRK...","..KGGGRRK..",".KGGGGRRRK.","KGGGGKRRRRK",".KAAAKOOOK.","..KAAKOOK..","...KAKOK...","....KKK....",".....K....."],"gull":[".....KKK....","....KWWWK...","....KWKWWKKK","....KWWWWOOK",".KKKKWWWKKK.","KggggKWWWK..",".KgggggWWWK.","..KKgggWWWK.","....KKKKKK..",".....O..O..."],"term":["KKKKKKKKKKKKKK","KwwwwwwwwwwwwK","KwDDDDDDDDDDwK","KwDTDDDDDDDDwK","KwDDTDDDDDDDwK","KwDTDDGGGDDDwK","KwDDDDDDDDDDwK","KwwwwwwwwwwwwK","KKKKKKKKKKKKKK",".....KggK.....","...KKKKKKKK..."],"sock":["............G.","..KKKKKKKKKKK.","KKRRWWRRWWRRK.","KRRRWWRRWWRRK.","KKRRWWRRWWRRK.","..KKKKKKKKKKK.","............K.","............K.","............K.","............K.","............K.","............K.","............K.","...........KKK"],"boat":["......K......",".....KWK.....","....KWWK.....","...KWWWKK....","..KWWWWKGK...",".KWWWWWKGGK..","KWWWWWWKGGGK.","..KKKKKKKKKKK.","............K.",".KRRRRRRRRRK.","..KKKKKKKKK.."]};
+const spr=(name,s,ox,oy,r0=0,r1=1e9)=>{let r='';SP[name].forEach((row,y)=>(y<r0||y>=r1)?0:[...row].forEach((k,x)=>{if(SP.pal[k])r+=`<rect x="${Math.round(ox+x*s)}" y="${Math.round(oy+y*s)}" width="${s}" height="${s}" fill="${SP.pal[k]}"/>`}));return r};
+const SW=n=>Math.max(...SP[n].map(r=>r.length)),SH=n=>SP[n].length;
+const FLY=['K.....K','.K...K.','..KKK..'],FLY2=['.......','KK...KK','..KKK..'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const js=!reduce&&'IntersectionObserver' in window;
+if(js){
+  document.documentElement.classList.add('js');
+  // headline builds in word by word, its sunrise icon row by row from the sea up
+  const h=document.querySelector('.hero h1');let i=0;
+  [...h.childNodes].forEach(n=>{
+    if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.style.setProperty('--i',i++);w.textContent=t;f.append(w)});n.replaceWith(f)}
+    else{n.classList.add('w');n.style.setProperty('--i',i++)}
+  });
+  h.querySelectorAll('svg.ic rect').forEach(r=>r.style.setProperty('--r',6-Math.round(+r.getAttribute('y')/8)));
+  // start once the fonts are in, so the words don't jump mid-animation
+  const cp=h.parentElement;let started=false;const go=()=>{if(started)return;started=true;requestAnimationFrame(()=>{cp.classList.add('go');setTimeout(()=>cp.classList.add('done'),1600)})};
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(go);setTimeout(go,800);
+}
+
+/* hero: pixel blocks at the edges with a gull, terminal, boat, lighthouse, windsock and kite */
+const art=document.getElementById('art');
+let wind=[],cellW=4,heroW=0,windG=null,kiteG=null,t0=0,drawn=false;
+const drawHero=()=>{
+  const W=art.clientWidth,H=art.clientHeight;if(!W||!H)return;
+  const c=Math.round(Math.max(22,Math.min(48,W/26))),s=Math.max(3,Math.round(c/9)),b=H,small=W<640;
+  cellW=s;heroW=W;let o='';
+  const sq=(x,y,w,h,f,a='')=>{o+=`<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${Math.round(w)}" height="${Math.round(h)}" fill="${f}" ${a}/>`};
+  const dia=(cx,cy,r,f)=>{o+=`<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" fill="${f}"/>`};
+  o+=`<circle cx="${-W*.08}" cy="${H*.62}" r="${Math.min(W*.32,H*.6)}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+  o+=`<circle cx="${W*1.02}" cy="${H*.05}" r="${Math.min(W*.22,H*.4)}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 8"/>`;
+  // left: gull on a stack, a diamond, a terminal on a block (each group rises in on first load)
+  o+='<g class="rise" style="--rd:.05s">';sq(0,b-2*c,2.2*c,2*c,P.A);sq(0,b-3.6*c,1.6*c,1.6*c,P.G);
+  o+=`<g class="a-hop">${spr('gull',s,.8*c-SW('gull')*s/2,b-3.6*c-SH('gull')*s)}</g></g>`;
+  o+='<g class="rise" style="--rd:.2s">';dia(3.6*c,b-1.3*c,1.3*c,P.C);o+='</g>';
+  o+='<g class="rise" style="--rd:.32s">';sq(5.2*c,b-1.5*c,1.6*c,1.5*c,P.G);
+  const tmx=6*c-SW('term')*s/2,tmy=b-1.5*c-SH('term')*s;
+  o+=spr('term',s,tmx,tmy);sq(tmx+10*s,tmy+5*s,s,s,P.G,'class="a-blink"');o+='</g>';
+  // sea strip with twinkling light and a sailboat drifting along it
+  if(!small){const sx=W*.29,sw=7*c;o+='<g class="rise" style="--rd:.42s">';sq(sx,b-.75*c,sw,.75*c,P.T);sq(sx,b-.3*c,sw,.3*c,P.D);for(let i=0;i<7;i++)sq(sx+i*c+.3*c,b-.75*c,.4*c,s,'#4CC3C2',`class="a-twk" style="--tw:${(i*.37).toFixed(2)}s"`);o+=`<g class="a-sail" style="--dx:${Math.round(sw*.45)}px"><g class="a-bob">${spr('boat',s,sx+sw*.55,b-.75*c-SH('boat')*s+2*s)}</g></g></g>`}
+  // right: windsock on a tall block, lighthouse on a rock, coral block, gold diamond
+  const tx=W-1.8*c;o+='<g class="rise" style="--rd:.12s">';sq(tx,b-4.2*c,1.8*c,4.2*c,P.O);sq(tx,b-4.2*c,1.8*c,s,'#FFB98F');
+  const skx=tx+.9*c-12.5*s,sky=b-4.2*c-SH('sock')*s;
+  o+=`<g class="a-flap">${spr('sock',s,skx,sky,0,6)}</g>${spr('sock',s,skx,sky,6)}</g>`;
+  const rx=W-4.6*c,rw=2.6*c;o+='<g class="rise" style="--rd:.24s">';sq(rx,b-2.4*c,rw,2.4*c,P.T);sq(rx,b-1.1*c,rw,1.1*c,P.D);
+  const lx=rx+rw/2-6*s,ly=b-2.4*c-SH('lighthouse')*s,bx=lx+6*s,by=ly+4.5*s;
+  o+=`<polygon class="a-beam" style="transform-origin:${bx}px ${by}px" points="${bx},${by} ${bx-(small?3:6)*c},${by-1.1*c} ${bx-(small?3:6)*c},${by+.5*c}" fill="${P.G}" opacity=".22"/>`;
+  o+=spr('lighthouse',s,lx,ly);sq(lx+3*s,ly+4*s,6*s,2*s,'#FFF6DE','class="a-glim"');o+='</g>';
+  o+='<g class="rise" style="--rd:.36s">';sq(W-6.2*c,b-1.6*c,1.6*c,1.6*c,P.C);dia(W-7.3*c,b-.9*c,.9*c,P.G);o+='</g>';
+  // gulls in the sky, flapping and drifting
+  const gl=(gs,x,y,d)=>`<g class="a-drift" style="--dl:${d}s"><g class="a-f1">${sprite(FLY,{K:'var(--ink)'},gs,x,y)}</g><g class="a-f2">${sprite(FLY2,{K:'var(--ink)'},gs,x,y)}</g></g>`;
+  o+=gl(s,W*.14,H*.2,0)+gl(Math.max(2,s-1),W*.2,H*.27,-6);
+  // kite on a string from beyond the right edge
+  const kx=W*(small?.66:.64),ky=H*.07,ks=Math.max(2,Math.round(s*1.15));
+  let tail='';for(let i=1;i<=14;i++){const tx2=kx+5*ks+Math.round(Math.sin(i*.7)*1.6)*ks-Math.floor(i/3)*ks,ty2=ky+10*ks+i*ks;tail+=`<rect x="${Math.round(tx2)}" y="${Math.round(ty2)}" width="${ks}" height="${ks}" fill="var(--ink)"/>`;if(i%4===2)tail+=`<rect x="${Math.round(tx2-ks)}" y="${Math.round(ty2-ks)}" width="${ks}" height="${3*ks}" fill="${i%8===2?P.C:P.T}"/><rect x="${Math.round(tx2+ks)}" y="${Math.round(ty2-ks)}" width="${ks}" height="${3*ks}" fill="${i%8===2?P.C:P.T}"/>`}
+  const ey=H*(small?.18:.34);
+  o+=`<g class="rise" style="--rd:.5s"><g id="kite"><path d="M${kx+5.5*ks} ${ky+6*ks} Q ${kx+(W-kx)*.55} ${ky+ey*.9} ${W+2} ${ey}" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".45"/>${tail}${spr('kite',ks,kx,ky)}</g></g>`;
+  o+='<g id="wind"></g>';
+  art.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" style="--s:${s}px">${o}</svg>`;
+  if(!drawn){drawn=true;if(!reduce){art.classList.add('intro');setTimeout(()=>art.classList.remove('intro'),2400)}}
+  windG=art.querySelector('#wind');kiteG=art.querySelector('#kite');windR=null;
+  let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+  wind=Array.from({length:7},()=>({x:rnd()*W,y:H*(.1+rnd()*.48),l:(4+Math.floor(rnd()*8))*s*2,v:.25+rnd()*.5,f:[P.A,P.O,P.G][Math.floor(rnd()*3)]}));
+  paint();
+};
+let windR=null,last=0,heroOn=true,gust=0;
+art.parentElement.addEventListener('pointermove',e=>{gust=Math.min(7,gust+Math.abs(e.movementX||0)*.035+Math.abs(e.movementY||0)*.015)},{passive:true});
+const paint=()=>{if(!windG)return;
+  if(!windR){windG.innerHTML=wind.map(t=>`<rect y="${Math.round(t.y/cellW)*cellW}" width="${t.l}" height="${cellW}" fill="${t.f}" opacity=".5"/>`).join('');windR=[...windG.children]}
+  wind.forEach((t,i)=>windR[i].setAttribute('x',Math.round(t.x/cellW)*cellW))};
+const tick=ts=>{requestAnimationFrame(tick);if(!heroOn||ts-last<50)return;const dt=Math.min(ts-last,200)/16.7;last=ts;
+  wind.forEach(t=>{t.x-=t.v*dt*(1+gust);if(t.x<-t.l)t.x=heroW+10});paint();gust*=Math.pow(.93,dt);
+  if(kiteG)kiteG.setAttribute('transform',`translate(${Math.round(Math.sin(ts/1400)*(2+gust*.6))*cellW} ${Math.round(Math.cos(ts/1100)*1.5)*cellW})`)};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(art);
+const ro1=new ResizeObserver(drawHero);ro1.observe(art);
+if(!reduce)requestAnimationFrame(tick);
+
+/* footer: big pixel sunrise on stripes */
+const base=document.getElementById('base');
+const drawBase=()=>{
+  const W=base.clientWidth,H=base.clientHeight;if(!W||!H)return;
+  const bands=[P.G,P.A,P.O,P.C],bh=Math.round(H*.12);let o='';
+  const c=Math.floor((H-bh*4)/7.5);o+=`<g class="sun" style="--rise:${c*7}px">${icon(c,Math.round(W/2-c*3.5),H-bh*4-c*7)}</g>`;
+  bands.forEach((f,i)=>{o+=`<rect x="0" y="${H-bh*(4-i)}" width="${W}" height="${bh}" fill="${f}"/>`});
+  base.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${o}</svg>`;
+};
+const ro2=new ResizeObserver(drawBase);ro2.observe(base);
+
+/* fact strip */
+const FACTS=[['Ministral 3 8B','base model'],['3 experts','coding, tools, math'],['1 router','picks per message'],['QLoRA','small adapters'],['16k','context goal'],['Free T4s','trained on Kaggle'],['2 front ends','terminal and web']];
+const cells=FACTS.map(f=>`<div class="cell"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+document.getElementById('strip').innerHTML=`<div class="run">${cells}</div><div class="run" aria-hidden="true">${cells}</div>`;
+
+/* tabs */
+const EXC={coding:P.C,tools:P.T,math:P.G,none:P.A};
+const PR=[
+  {q:'Fix the off-by-one bug in this loop',to:'coding',why:'Code goes to the coding expert.'},
+  {q:"What's the weather in Valencia tomorrow?",to:'tools',why:'Needs live data, so the tools expert writes a get_weather call.'},
+  {q:'A train leaves at 2:40 PM and takes 4 hours. When does it arrive?',to:'math',why:'A word problem goes to the math expert.'},
+  {q:'Write a short poem about the sea',to:'none',why:'Nothing special needed, so the base model answers on its own.'}
+];
+const glow=(a,b,c)=>`<i style="background:radial-gradient(40% 50% at 30% 70%,${a},transparent),radial-gradient(45% 55% at 75% 30%,${b},transparent),radial-gradient(60% 60% at 60% 80%,${c},transparent),var(--soft)"></i>`;
+const TABS=[
+  {id:'router',t:'The router',h:'Each request goes to the expert that fits it.',p:'Levante keeps one base model in memory. A router classifies each request and activates the matching adapter, or none when the base model is better suited. Try a message:',demo:1},
+  {id:'coding',t:'Coding expert',h:'Writes and fixes code.',p:'Fine-tuned on coding answers and evaluated by running unit tests against the code it writes.',dl:[['Trained on','SelfOSS and OpenCodeInstruct'],['Tested on','MBPP unit tests'],['200-prompt test','168 vs base 163']],g:[P.C,P.O,P.A],tag:'</>'},
+  {id:'tools',t:'Tools expert',h:'Calls the right function, or none.',p:'Fine-tuned to write tool calls with correct arguments, and to recognise when no tool is needed.',dl:[['Trained on','Glaive, Hermes and When2Call'],['No-call cases','331 examples'],['200-prompt test','152 vs base 129']],g:[P.T,P.D,P.G],tag:'f( )'},
+  {id:'math',t:'Math expert',h:'Solves word problems to a final answer.',p:'Reasons through word problems step by step and is graded only on the final answer.',dl:[['Trained on','GSM8K word problems'],['Tested on','Final answer must match'],['200-prompt test','188 vs base 184']],g:[P.G,P.A,P.O],tag:'2+2'}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.getElementById('tablist').innerHTML=TABS.map((t,i)=>`<button role="tab" id="tab-${t.id}" aria-controls="pan-${t.id}" aria-selected="${i===0}">${t.t}</button>`).join('');
+document.getElementById('panels').innerHTML=TABS.map((t,i)=>`<div class="panel" role="tabpanel" id="pan-${t.id}" aria-labelledby="tab-${t.id}"${i?' hidden':''}><div class="txt"><h3>${t.h}</h3><p>${t.p}</p>${t.demo?`<div class="prompts" id="prompts"></div><p class="why" id="why"></p><p class="note">These messages are examples to show the idea.</p>`:`<dl>${t.dl.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`}</div><div class="glow">${t.demo?`<div class="outs" id="outs"></div>`:glow(...t.g)+`<span class="tag">${esc(t.tag)}</span>`}</div></div>`).join('');
+const tabBtns=[...document.querySelectorAll('[role=tab]')];
+const showTab=i=>{tabBtns.forEach((b,j)=>{b.setAttribute('aria-selected',String(i===j));document.getElementById('pan-'+TABS[j].id).hidden=i!==j})};
+tabBtns.forEach((b,i)=>{b.addEventListener('click',()=>showTab(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();showTab((i+1)%4);tabBtns[(i+1)%4].focus()}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();showTab((i+3)%4);tabBtns[(i+3)%4].focus()}})});
+
+const NAMES={coding:'Coding',tools:'Tools',math:'Math',none:'Base model'};
+const outs=document.getElementById('outs'),pb=document.getElementById('prompts'),why=document.getElementById('why');
+outs.innerHTML=Object.keys(NAMES).map(k=>`<div class="out" data-k="${k}"><span>${NAMES[k]}<small>${k==='none'?'no adapter':'expert'}</small></span></div>`).join('');
+pb.innerHTML=PR.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false"></button>`).join('');
+pb.querySelectorAll('button').forEach((b,i)=>b.textContent=PR[i].q);
+const pick=i=>{
+  cur=i;const p=PR[i];why.textContent=p.why;
+  pb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  outs.querySelectorAll('.out').forEach(o=>{const on=o.dataset.k===p.to;o.classList.toggle('on',on);o.style.background=on?EXC[o.dataset.k]:''});
+};
+let cur=1,auto=!reduce,seen=false;
+const stopAuto=()=>{auto=false;pb.classList.remove('auto')};
+pb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopAuto();pick(+b.dataset.i)}});
+pb.addEventListener('keydown',stopAuto);
+pick(1);
+if(auto){
+  pb.classList.add('auto');
+  const rp=document.getElementById('pan-router');
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(rp);else seen=true;
+  setInterval(()=>{if(auto&&seen&&!rp.hidden&&!document.hidden)pick((cur+1)%PR.length)},3400);
+}
+
+/* scores, out of 200 */
+const SC=[{t:'Tools',b:129,a:152,c:P.T},{t:'Coding',b:163,a:168,c:P.C},{t:'Math',b:184,a:188,c:P.G}];
+document.getElementById('scores').innerHTML=SC.map(r=>{const d=r.a-r.b;return `<div class="sc lift" style="--c:${r.c}"><span class="nm">${r.t}</span><div class="big"><span class="n">${r.a}</span><small> / 200</small></div><div class="bars"><div class="bar b"><i style="width:${r.b/2}%"></i></div><div class="bar"><i style="width:${r.a/2}%;background:${r.c}"></i></div></div><span class="d">Base model got ${r.b}, so ${d>0?'+':''}${d} for Levante</span></div>`}).join('')+`<div class="quote"><p>Tools clearly beats the base model. Math and coding are about even with it.</p><span>Results as of December 1, 2026</span></div>`;
+
+/* things slide up as they scroll into view; numbers count up, bars grow, the footer sun rises */
+const countUp=el=>{const m=el.textContent.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;const to=+m[2].replace(/,/g,''),fmt=n=>m[1]+n.toLocaleString('en-US')+m[3],t0=performance.now();el.textContent=fmt(0);const f=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(js){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');if(el.classList.contains('rv'))setTimeout(()=>el.classList.remove('rv'),1300+(+el.style.getPropertyValue('--i')||0)*90);
+    if(el.matches('.sc'))setTimeout(()=>countUp(el.querySelector('.n')),(+el.style.getPropertyValue('--i')||0)*90+250);
+    if(el.matches('.col'))el.querySelectorAll('.figs b').forEach(countUp);
+  }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  [['.state h2'],['.state p',1],['.flow'],['.tabs'],['#progress .head h2'],['#progress .head p',1],['.sc'],['.quote',3],['.legend'],['.ph'],['.deep h2'],['.col'],['footer .fc']].forEach(([q,fixed])=>{
+    document.querySelectorAll(q).forEach((el,i)=>{el.classList.add(el.matches('h2')?'wipe':'rv');el.style.setProperty('--i',fixed??i);io.observe(el)});
+  });
+  io.observe(base);
+}
+
+/* router diagram: a message travels through the router to one expert, then the shared base model, then back as a reply */
+{
+const flow=document.getElementById('flow'),fcap=document.getElementById('flowcap'),fdots=document.getElementById('flowdots');
+const RT=['coding','tools','math','none'];
+const ASK={coding:'fix a loop bug',tools:'weather tomorrow',math:'a train problem',none:'a sea poem'};
+const OUT={coding:'the fixed loop',tools:'a get_weather call',math:'arrives 6:40 PM',none:'a short poem'};
+const GL={msg:['XXXXX','X...X','X...X','XXXXX','.X...'],router:['..X..','..X..','XXXXX','X.X.X','X.X.X'],coding:['..X.X..','.X...X.','X.....X','.X...X.','..X.X..'],tools:['..XX.','.X...','XXXX.','.X...','.X...'],math:['.X.....','XXX.XXX','.X.....','....XXX','.......'],none:['.XXX.','X...X','X...X','X...X','.XXX.'],base:['.X.X.X.','XXXXXXX','.X...X.','XX...XX','.X...X.','XXXXXXX','.X.X.X.'],reply:['XXXXX','X...X','X...X','XXXXX','...X.']};
+const T={type:500,legs:[[500,1000],[1500,2100],[2300,2800],[2800,3300]],scan:[1000,1500],lit:2100,done:3300,end:5400};
+let F=null,fi=0,fStart=0,fOn=!('IntersectionObserver' in window),fLast=0,fShown=-1,actS='';
+const plen=pts=>pts.slice(1).reduce((a,q,i)=>a+Math.abs(q[0]-pts[i][0])+Math.abs(q[1]-pts[i][1]),0);
+const prefix=(pts,f)=>{let d=Math.max(0,Math.min(1,f))*plen(pts);const out=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],l=Math.abs(b[0]-a[0])+Math.abs(b[1]-a[1]);if(d>=l){out.push(b);d-=l}else{const r=l?d/l:0;out.push([a[0]+(b[0]-a[0])*r,a[1]+(b[1]-a[1])*r]);break}}return out};
+const drawFlow=()=>{
+  const W=Math.round(flow.clientWidth);if(!W)return;
+  const wide=W>=1040,pad=2,sh=6,t=4,pk=10,g=3,N={},U=W-2*pad-sh;let H;
+  const bx=(x,y,w,h)=>({x:Math.round(x),y:Math.round(y),w:Math.round(w),h:Math.round(h)});
+  if(wide){
+    H=340;const cy=H/2,cw=U/5,bw=Math.min(200,cw-30),bh=64,cx=i=>pad+cw*(i+.5),eh=58,eg=14,et=(H-sh-(4*eh+3*eg))/2;
+    N.msg=bx(cx(0)-bw/2,cy-bh/2,bw,bh);N.router=bx(cx(1)-bw/2,cy-bh/2,bw,bh);
+    RT.forEach((k,i)=>N[k]=bx(cx(2)-bw/2,et+i*(eh+eg),bw,eh));
+    N.base=bx(cx(3)-bw/2,cy-bh/2-12,bw,bh+24);N.reply=bx(cx(4)-bw/2,cy-bh/2,bw,bh);
+  }else{
+    const bh=60,gp=40,iw=Math.min(U,380),cx=pad+U/2,rw=Math.min(U,560),ew=(rw-24)/4;H=2*pad+sh+5*bh+4*gp;let y=pad;
+    N.msg=bx(cx-iw/2,y,iw,bh);y+=bh+gp;N.router=bx(cx-iw/2,y,iw,bh);y+=bh+gp;
+    RT.forEach((k,i)=>N[k]=bx(cx-rw/2+i*(ew+8),y,ew,bh));y+=bh+gp;
+    N.base=bx(cx-iw/2,y,iw,bh);y+=bh+gp;N.reply=bx(cx-iw/2,y,iw,bh);
+  }
+  const cxn=n=>n.x+n.w/2,cyn=n=>n.y+n.h/2;
+  const link=(a,b)=>{if(wide){const m=Math.round((a.x+a.w+sh+b.x)/2);return[[a.x+a.w,cyn(a)],[m,cyn(a)],[m,cyn(b)],[b.x,cyn(b)]]}const m=Math.round((a.y+a.h+sh+b.y)/2);return[[cxn(a),a.y+a.h],[cxn(a),m],[cxn(b),m],[cxn(b),b.y]]};
+  const route=k=>[link(N.msg,N.router),link(N.router,N[k]),link(N[k],N.base),link(N.base,N.reply)];
+  const seg=(a,b,f)=>`<rect x="${Math.round(Math.min(a[0],b[0])-t/2)}" y="${Math.round(Math.min(a[1],b[1])-t/2)}" width="${Math.round(Math.abs(b[0]-a[0])+t)}" height="${Math.round(Math.abs(b[1]-a[1])+t)}" fill="${f}"/>`;
+  const wire=(pts,f)=>pts.slice(1).map((q,i)=>seg(pts[i],q,f)).join('');
+  const glyph=(rows,x,y)=>{let r='';rows.forEach((row,yy)=>[...row].forEach((c,xx)=>{if(c==='X')r+=`<rect x="${x+xx*g}" y="${y+yy*g}" width="${g}" height="${g}"/>`}));return r};
+  const box=(id,n,name,sub,fill,ink,stack)=>{
+    const rows=GL[id],gw=rows[0].length*g,gh=rows.length*g;
+    let inner=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="var(--ink)"/><rect class="bx" x="${n.x+2}" y="${n.y+2}" width="${n.w-4}" height="${n.h-4}" fill="${fill}"/>`;
+    if(stack)inner+=`<g class="gl" fill="${ink}">${glyph(rows,Math.round(cxn(n)-gw/2),n.y+11)}</g><text class="fn" x="${cxn(n)}" y="${n.y+n.h-13}" text-anchor="middle" fill="${ink}">${name}</text>`;
+    else{const gx=n.x+16,tx=gx+21+12;inner+=`<g class="gl" fill="${ink}">${glyph(rows,gx,Math.round(cyn(n)-gh/2))}</g><text class="fn" x="${tx}" y="${cyn(n)-3}" fill="${ink}">${name}</text>`+(sub==null?'':`<text class="fs" x="${tx}" y="${cyn(n)+14}" fill="${ink}" opacity=".7">${sub}</text>`)}
+    return `<g id="fb-${id}"${RT.includes(id)?` class="fx" data-k="${id}"`:''}><rect x="${n.x+sh}" y="${n.y+sh}" width="${n.w}" height="${n.h}" fill="var(--line)"/><g class="mv">${inner}</g></g>`};
+  let o='';const seen=new Set();RT.forEach(k=>route(k).forEach(l=>{const key=l.join();if(!seen.has(key)){seen.add(key);o+=wire(l,'var(--line)')}}));
+  o+='<g id="fact"></g>';
+  o+=box('msg',N.msg,'Message','','var(--bg)','var(--ink)');
+  o+=box('router',N.router,'Router',null,'var(--ink)','var(--bg)');
+  const rx=N.router.x+49,ry=cyn(N.router)+6;o+='<g id="rl">'+RT.map((k,i)=>`<rect x="${rx+i*13}" y="${ry}" width="9" height="9" fill="${EXC[k]}" opacity=".25"/>`).join('')+'</g>';
+  const NM={coding:'Coding',tools:'Tools',math:'Math',none:'None'};
+  RT.forEach(k=>o+=box(k,N[k],NM[k],k==='none'?'no adapter':'QLoRA expert','var(--bg)','var(--ink)',!wide));
+  o+=box('base',N.base,'Ministral 3 8B','shared base model','var(--soft)','var(--ink)');
+  o+=box('reply',N.reply,'Reply','','var(--bg)','var(--ink)');
+  o+=`<g id="fpk"><rect width="${pk}" height="${pk}" fill="${P.O}" opacity=".25"/><rect width="${pk}" height="${pk}" fill="${P.O}" opacity=".5"/><rect width="${pk}" height="${pk}" fill="${P.O}"/></g>`;
+  flow.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" shape-rendering="crispEdges">${o}</svg>`;
+  const q=sel=>flow.querySelector(sel);
+  F={route,wire,pk,act:q('#fact'),pkt:[...q('#fpk').children],rl:[...q('#rl').children],
+     bx:Object.fromEntries([...RT,'msg','reply'].map(k=>[k,q(`#fb-${k}`)])),msgSub:q('#fb-msg .fs'),repSub:q('#fb-reply .fs')};
+  flow.querySelectorAll('.fx').forEach(el=>el.addEventListener('click',()=>{const i=PR.findIndex(p=>p.to===el.dataset.k);if(i>=0)play(i)}));
+  fShown=-1;actS='';frame(performance.now());
+};
+const setEx=i=>{
+  const k=PR[i].to,c=EXC[k],label=k==='none'?'no expert, just the base model':NAMES[k]+' expert';
+  fcap.innerHTML=`<span>“${esc(PR[i].q)}”</span> goes to <b class="k" style="background:${c}">${label}</b>`;
+  fdots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+  fShown=i;
+};
+const light=(g,on,c)=>{if(!g)return;g.querySelector('.bx').setAttribute('fill',on?c:'var(--bg)');const ink=on?'var(--dk)':'var(--ink)';g.querySelectorAll('text').forEach(x=>x.setAttribute('fill',ink));g.querySelector('.gl').setAttribute('fill',ink);g.querySelector('.mv').setAttribute('transform',on?'translate(-3 -3)':'')};
+const frame=now=>{
+  if(!F)return;
+  let tt=reduce?T.end-1:now-fStart;
+  if(!reduce&&tt>T.end){fStart=now;tt=0;fi=(fi+1)%PR.length}
+  if(fShown!==fi)setEx(fi);
+  const k=PR[fi].to,c=EXC[k],legs=F.route(k);
+  // message types in, reply appears at the end
+  const ask=ASK[k];F.msgSub.textContent=ask.slice(0,Math.ceil(ask.length*Math.min(1,tt/T.type)));
+  F.repSub.textContent=tt>=T.done?OUT[k]:'';
+  // wires light up as the message travels
+  const s=T.legs.map(([a,b],j)=>tt<a?'':F.wire(tt>=b?legs[j]:prefix(legs[j],(tt-a)/(b-a)),c)).join('');
+  if(s!==actS){F.act.innerHTML=s;actS=s}
+  // router scans its routes, then settles on one
+  const [s0,s1]=T.scan,scanI=tt>=s0&&tt<s1?Math.floor((tt-s0)/90)%4:-1;
+  F.rl.forEach((r,i)=>r.setAttribute('opacity',scanI===i||(tt>=s1&&RT[i]===k)?'1':'.25'));
+  RT.forEach(r=>light(F.bx[r],r===k&&tt>=T.lit,EXC[r]));
+  light(F.bx.reply,tt>=T.done,c);
+  // the packet and its trail
+  F.pkt.forEach((r,j)=>{const at=tt-(2-j)*45,leg=T.legs.findIndex(([a,b])=>at>=a&&at<b);
+    if(leg<0||!T.legs.some(([a,b])=>tt>=a&&tt<b)){r.setAttribute('x',-99);r.setAttribute('y',-99);return}
+    const [a,b]=T.legs[leg],pts=prefix(legs[leg],(at-a)/(b-a)),pt=pts[pts.length-1];
+    r.setAttribute('x',Math.round((pt[0]-F.pk/2)/2)*2);r.setAttribute('y',Math.round((pt[1]-F.pk/2)/2)*2)});
+};
+const play=i=>{fi=i;fStart=performance.now();frame(fStart)};
+fdots.innerHTML=PR.map((p,i)=>`<button type="button" aria-label="Example ${i+1}: ${NAMES[p.to]}" aria-current="false"></button>`).join('');
+fdots.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>play(i)));
+const floop=now=>{requestAnimationFrame(floop);if(!fOn||now-fLast<33)return;fLast=now;frame(now)};
+new ResizeObserver(drawFlow).observe(flow);
+if(!reduce){
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const was=fOn;fOn=es[0].isIntersecting;if(fOn&&!was)fStart=performance.now()}).observe(flow);
+  fStart=performance.now();requestAnimationFrame(floop);
+  // tapping a message in the demo below replays it here too
+  pb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(+b.dataset.i)});
+}
+}
+}
+</script>
+<script>
+/* motion kit: pixel reading progress under the menu, current section lit in the menu, gentle scroll parallax */
+{
+const nav=document.querySelector('nav'),MJ=document.documentElement.classList.contains('js');
+const pr=document.createElement('div');pr.className='prog';pr.setAttribute('aria-hidden','true');pr.innerHTML='<i></i>';nav.append(pr);const pi=pr.firstChild;
+const spy=[...nav.querySelectorAll('a[href^="#"]:not(.logo):not(.cta)')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);
+let rq=0,lw=-1;
+const upd=()=>{rq=0;const d=document.documentElement,max=d.scrollHeight-innerHeight,y=scrollY,p=max>0?Math.min(1,Math.max(0,y/max)):0,w=Math.round(p*innerWidth/8)*8;
+  if(w!==lw){pi.style.width=w+'px';lw=w}
+  let cur=null;spy.forEach(([a,t])=>{if(t.getBoundingClientRect().top<innerHeight*.35)cur=a});
+  spy.forEach(([a])=>{if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  if(MJ)PAR(y)};
+const hero=document.querySelector('.hero'),hc=hero&&hero.querySelector('.copy');
+const PAR=y=>{if(!hc)return;const k=Math.min(1,Math.max(0,y/hero.offsetHeight));hc.style.transform=k?`translate3d(0,${Math.round(k*-80/4)*4}px,0)`:'';hc.style.opacity=k?(1-k*.85).toFixed(3):''};
+const ask=()=>{if(!rq)rq=requestAnimationFrame(upd)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
+}
+</script>
+
+</html>

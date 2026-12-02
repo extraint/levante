@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Introducing Levante</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFC845' d='M16 0h24v8H16z'/%3E%3Cpath fill='%23FFA347' d='M8 8h40v8H8z'/%3E%3Cpath fill='%23F9725B' d='M0 16h56v8H0z'/%3E%3Cpath fill='%23F0546A' d='M0 24h56v8H0zM16 48h24v8H16z'/%3E%3Cpath fill='%231EA4A8' d='M0 40h56v8H0z'/%3E%3Cpath fill='%230D5F8F' d='M0 48h16v8H0zM40 48h16v8H40z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: a launch-style post for a student model that is still being built; honest numbers, wins and losses side by side
+   IDEA same ruled grid and pixel sunrise as the Levante home page, read like a research note: title block, wide pixel cover, a narrow column of text, then expert cards */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#121016);--ink:light-dark(#17131f,#f5f1ea);--mut:light-dark(#625b6c,#aea6b9);--line:light-dark(#e4e0d8,#2c2733);--soft:light-dark(#f2efe8,#1a1620);--gold:#FFC845;--apr:#FFA347;--org:#F9725B;--cor:#F0546A;--teal:#1EA4A8;--deep:#0D5F8F;--dk:#17131f;--lt:#f5f1ea}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,7vw,96px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:24px;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.frame{max-width:1440px;margin-inline:auto;border-inline:1px solid var(--line)}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.rule{border-top:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .frame{display:flex;align-items:stretch;height:52px}
+nav a{display:flex;align-items:center;padding:0 18px;text-decoration:none;border-right:1px solid var(--line);font-weight:500;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav .logo{padding-left:max(16px,env(safe-area-inset-left,0px))}
+nav .logo svg{height:22px;width:auto;display:block;color:var(--ink)}
+nav .sp{flex:1}
+nav .cta{background:var(--ink);color:var(--bg);border-right:0;border-left:1px solid var(--line);gap:10px}
+nav .cta:hover{background:var(--ink);opacity:.88}
+footer .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+footer .fc{padding:28px max(2vw,16px) 36px;border-right:1px solid var(--line);font-size:15px}
+footer .fc:last-child{border-right:0}
+footer h4{margin:0 0 12px;font-size:14px;color:var(--mut);font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a{text-decoration:none}
+footer ul a:hover{text-decoration:underline}
+.base{position:relative;height:clamp(180px,22vw,260px);overflow:hidden}
+.base svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:14px;font-size:13px;color:var(--mut)}
+nav .logo svg{height:22px}
+.top{padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);text-decoration:none;margin-bottom:28px}
+.back:hover{color:var(--ink)}
+.cat{display:inline-block;font:500 13px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.cat b{display:inline-block;width:8px;height:8px;background:var(--org);margin-right:8px;vertical-align:1px}
+.top h1{font-size:clamp(44px,7.4vw,104px);max-width:14ch}
+.dek{font-size:clamp(18px,1.8vw,22px);color:var(--mut);max-width:40ch;margin-top:22px;line-height:1.45}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font-size:14px;color:var(--mut)}
+.meta span+span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--line);margin-right:18px;vertical-align:3px}
+.cover{position:relative;height:clamp(240px,38vw,480px);overflow:hidden;background:#1b1526}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover .tag{position:absolute;left:max(16px,2vw);bottom:14px;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#f5f1ea;background:rgba(23,19,31,.7);padding:7px 9px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,720px) minmax(0,1fr);padding-block:clamp(40px,6vw,80px)}
+.body>*{grid-column:2}
+.body .wide{grid-column:1/-1}
+.body p,.body li{font-size:18px;line-height:1.65}
+.body p+p{margin-top:18px}
+.body h2{font-size:clamp(30px,3.6vw,44px);margin:clamp(56px,7vw,88px) 0 22px;scroll-margin-top:72px}
+.body h3{margin:44px 0 14px}
+.body .lead{font-size:20px}
+.body ul,.body ol{margin:18px 0 0;padding-left:22px;display:grid;gap:10px}
+.body ul{list-style:none;padding:0}
+.body ul li{position:relative;padding-left:24px}
+.body ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--gold)}
+.body ol li::marker{font-weight:600;color:var(--mut)}
+code{font:15px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin-top:22px}
+.fig{padding:20px 20px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig:nth-child(2n){border-right:0}
+.fig:nth-last-child(-n+2){border-bottom:0}
+.fig b{display:block;font:500 clamp(30px,3.4vw,40px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.fig span{display:block;margin-top:8px;font-size:14px;color:var(--mut);line-height:1.4}
+.chart{border:1px solid var(--line);margin-top:26px}
+.chart .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.chart .hd strong{font:500 18px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--line)}
+.seg button{font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:0;padding:8px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.copy:focus-visible,.card a:focus-visible{outline:2px solid var(--org);outline-offset:2px}
+.rows{padding:6px 18px 4px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) 56px;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600;font-size:15px;grid-row:span 2}
+.row .d{grid-row:span 2;font:600 15px/1 Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.row .d.up{color:light-dark(#127a7d,#4fc6c9)}.row .d.dn{color:light-dark(#c2344c,#f37c8f)}
+.trk{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.trk i{display:block;height:14px;flex:none;transition:width .45s steps(9)}
+.trk .b{background:repeating-linear-gradient(90deg,var(--mut) 0 6px,transparent 6px 8px);opacity:.55}
+.trk em{font-style:normal;white-space:nowrap}
+.js .rows:not(.in) .trk i{width:0!important}
+.chart .ft{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.chart .ft span{display:inline-flex;align-items:center;gap:7px}
+.chart .ft i{width:12px;height:12px;display:inline-block}
+.meters{display:grid;gap:18px;margin-top:22px;border:1px solid var(--line);padding:18px}
+.meter .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}
+.meter .l b{font-weight:600}.meter .l span{color:var(--mut);font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}
+.cells i{display:block;aspect-ratio:1;background:var(--soft);border:1px solid var(--line)}
+.cells i.on{border:0}
+.js .meters:not(.in) .cells i.on{background:var(--soft)!important}
+.cells i{transition:background 0s calc(var(--k)*28ms)}
+.meters small{font-size:13px;color:var(--mut)}
+.term{background:#0b0910;border:1px solid #2f2839;margin-top:22px;color:#f5f1ea;position:relative}
+.term pre{margin:0;padding:16px 18px;overflow-x:auto;font:14px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+.term .p{color:var(--apr)}.term .c{color:#8d849b}
+.copy{position:absolute;top:8px;right:8px;font:500 12px Inter,sans-serif;color:#f5f1ea;background:#221c2b;border:1px solid #3a3245;padding:6px 10px;cursor:pointer}
+.sign{margin-top:28px;font-weight:600}
+.cards-h{padding-block:clamp(40px,5vw,64px) 24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.cards-h p{color:var(--mut);max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;gap:16px;padding:26px max(2vw,18px) 24px;border-right:1px solid var(--line)}
+.card:last-child{border-right:0}
+.card .ic{width:44px;height:44px;display:block}
+.card h3{font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;font-weight:500;padding:4px 8px;border:1px solid var(--line);color:var(--mut)}
+.card p{color:var(--mut);font-size:15px}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.card dt,.card dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.card dt{color:var(--mut);padding-right:14px}
+.card dd{text-align:right;font-variant-numeric:tabular-nums}
+.card a{margin-top:auto;display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:500;font-size:15px;background:var(--ink);color:var(--bg);padding:12px 14px}
+.card a:hover{opacity:.88}
+@keyframes rise{from{transform:translateY(var(--rise))}to{transform:none}}
+@keyframes bob{0%{transform:none}25%{transform:translateY(var(--s))}50%{transform:translate(var(--s),var(--s))}75%{transform:translateX(var(--s))}}
+@keyframes sweep{0%,100%{transform:rotate(-8deg);opacity:.12}50%{transform:rotate(8deg);opacity:.3}}
+@keyframes drift{to{transform:translateX(var(--dx))}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes f1{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes f2{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+@keyframes glint{0%,100%{opacity:.9}50%{opacity:.35}}
+@keyframes fly{to{transform:translateX(var(--fx))}}
+.js .cover .sun{animation:rise 1.6s steps(8) .2s both}
+.js .cover .boat{animation:bob 2.8s steps(1,end) infinite}
+.js .cover .beam{transform-box:view-box;animation:sweep 5s steps(24) infinite}
+.js .cover .cl{animation:drift var(--t,40s) steps(40) infinite alternate}
+.js .cover .st{animation:tw var(--t,3s) steps(2) infinite;animation-delay:var(--dl,0s)}
+.js .cover .w1{animation:f1 .8s infinite}.js .cover .w2{animation:f2 .8s infinite}
+.js .cover .gl{animation:glint var(--t,2s) steps(2) infinite;animation-delay:var(--dl,0s)}
+.js .cover .gulls{animation:fly 30s steps(120) infinite alternate}
+.js .cover.off *{animation-play-state:paused!important}
+.js .top>*{opacity:0;transform:translateY(10px);animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes up{to{opacity:1;transform:none}}
+@media(max-width:900px){nav .hide{display:none}.cards{grid-template-columns:minmax(0,1fr)}.card{border-right:0;border-bottom:1px solid var(--line)}.card:last-child{border-bottom:0}}
+@media(max-width:640px){nav .cta span{display:none}footer .links{grid-template-columns:minmax(0,1fr)}footer .fc{border-right:0;border-bottom:1px solid var(--line)}.body p,.body li{font-size:17px}.row{grid-template-columns:58px minmax(0,1fr) 44px;gap:4px 10px}.cells{grid-template-columns:repeat(20,minmax(0,1fr))}.figs{grid-template-columns:minmax(0,1fr)}.fig{border-right:0}.fig:nth-last-child(2){border-bottom:1px solid var(--line)}}
+.num{display:block;font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--mut);margin-bottom:14px}
+.kr{border:1px solid var(--line);margin-top:30px}
+.kr>p{margin:0!important;padding:12px 18px;border-bottom:1px solid var(--line);font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.08em;color:var(--mut);text-transform:uppercase}
+.kr .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.kr .g div{padding:18px 18px 16px;border-right:1px solid var(--line)}
+.kr .g div:last-child{border-right:0}
+.kr b{display:block;font:500 clamp(26px,3vw,34px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kr b small{font-size:.5em;color:var(--mut);letter-spacing:0;margin-left:4px}
+.kr span{display:block;margin-top:10px;font-size:14px;line-height:1.45;color:var(--mut)}
+.kr i{display:inline-block;width:10px;height:10px;margin-right:7px}
+.spec{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);border-top:1px solid var(--line)}
+.spec dt,.spec dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.spec dt{color:var(--mut);padding-right:16px}
+@media(max-width:640px){.kr .g{grid-template-columns:minmax(0,1fr)}.kr .g div{border-right:0;border-bottom:1px solid var(--line)}.kr .g div:last-child{border-bottom:0}.spec{grid-template-columns:minmax(0,1fr)}.spec dt{border-bottom:0;padding-bottom:0}}
+/* motion kit: reading progress, menu highlight, pixel lift, heading wipe */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:4px;pointer-events:none;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC845 0 20%,#FFA347 0 40%,#F9725B 0 60%,#F0546A 0 80%,#1EA4A8 0) 0 0/100vw 100% no-repeat}
+nav a[aria-current]{background:var(--soft);box-shadow:inset 0 3px 0 var(--org)}
+@media(hover:hover){.lift{transition:transform .14s steps(2,end),box-shadow .14s steps(2,end)}.lift:hover{position:relative;z-index:2;transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--c,var(--gold));background:var(--lift-bg,var(--bg))}}
+.js .wipe{clip-path:inset(-15% 100% -25% 0);transition:clip-path .8s steps(12,end)}
+.js .wipe.in{clip-path:inset(-15% 0 -25% 0)}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.row{transition:background .15s steps(2,end)}
+@media(hover:hover){.row:hover{background:var(--soft)}}
+.rows{padding-inline:0}.row{padding-inline:18px}
+.cover .ss{opacity:0}
+.js .cover .ss{animation:shoot 11s steps(110) infinite;animation-delay:var(--dl,0s)}
+@keyframes shoot{0%{opacity:0;transform:none}1%{opacity:1}9%{opacity:0;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.js .cover .glow{animation:tw 4s steps(2) infinite}
+.js .cover .sun{translate:0 calc(var(--py,0)*-1px)}
+.js .cover .cl{translate:calc(var(--py,0)*1.5px) 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<nav>
+  <div class="frame">
+    <a class="logo" href="index.html" aria-label="Levante home page"><svg class="wm" role="img" aria-label="Levante"></svg></a>
+    <a class="hide" href="#experts">Architecture</a>
+    <a class="hide" href="#results">Results</a>
+    <a class="hide" href="#next">Roadmap</a>
+    <span class="sp"></span>
+    <a class="cta" href="#next"><span>In development</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="6" width="8" height="2" fill="currentColor"/><rect x="8" y="4" width="2" height="2" fill="currentColor"/><rect x="8" y="8" width="2" height="2" fill="currentColor"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/></svg></a>
+  </div>
+</nav>
+
+<main>
+<header class="frame pad top">
+  <a class="back" href="index.html" style="--i:0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="6" width="8" height="2" fill="currentColor"/><rect x="4" y="4" width="2" height="2" fill="currentColor"/><rect x="4" y="8" width="2" height="2" fill="currentColor"/><rect x="2" y="6" width="2" height="2" fill="currentColor"/></svg>Back to Levante</a><br>
+  <span class="cat" style="--i:1"><b></b>Research · In development</span>
+  <h1 style="--i:2">Introducing Levante</h1>
+  <p class="dek" style="--i:3">A router over three QLoRA experts for coding, tool use and math, built on Ministral 3 8B and trained entirely on free GPUs. This report covers the design, current evaluation results and roadmap.</p>
+  <div class="meta" style="--i:4"><span>December 1, 2026</span><span>By Extra</span><span id="rt">5 min read</span></div>
+</header>
+
+<div class="frame cover rule" id="cover" role="img" aria-label="Pixel art of the Levante sun rising over the sea, with a lighthouse and a sailboat"><span class="tag">LEVANTE · TECHNICAL REPORT · DEC 2026</span></div>
+
+<article class="frame pad body rule" id="article">
+  <p class="lead">Levante is a mixture-of-experts style system built on Ministral 3 8B. A lightweight router classifies each request and activates one of three specialised QLoRA adapters, for coding, tool use or math, or passes the request to the base model unchanged.</p>
+  <p>Levante is an independent student project and remains in development. No weights are available yet, and the full system has not been evaluated end to end. This report describes the current architecture, how each expert compares with the base model it was trained from, and the planned next steps.</p>
+  <div class="kr" role="group" aria-label="Key results">
+    <p>Key results · 200 held-out prompts per expert</p>
+    <div class="g">
+      <div><b><span class="cu">152</span><small>vs 129</small></b><span><i style="background:var(--teal)"></i>Tool use: clearly ahead of the base model</span></div>
+      <div><b><span class="cu">188</span><small>vs 184</small></b><span><i style="background:var(--gold)"></i>Math: about even with the base model</span></div>
+      <div><b><span class="cu">168</span><small>vs 163</small></b><span><i style="background:var(--org)"></i>Coding: about even with the base model</span></div>
+    </div>
+  </div>
+
+  <h2 id="experts"><span class="num">01 · ARCHITECTURE</span>Three experts on a shared base</h2>
+  <p>Levante loads a single 4-bit copy of Ministral 3 8B and attaches one QLoRA adapter per skill. Adapters are small and inexpensive to swap, so each expert can be trained, evaluated and replaced independently. The router is trained on 400 labelled messages per route; requests that need no expert are served by the base model directly.</p>
+  <p>Each expert was fine-tuned on 1,500 examples drawn from open datasets and evaluated on prompts held out from training. The tool-use set includes 331 examples where the correct behaviour is to answer without calling a tool, so the expert also learns when not to act.</p>
+
+  <h3>Hardware footprint</h3>
+  <p>All training and evaluation to date ran on Kaggle's free T4 GPUs. Measured on a single T4:</p>
+  <div class="figs">
+    <div class="fig"><b>5.9 GB</b><span>GPU memory for the 4-bit base model</span></div>
+    <div class="fig"><b>23k</b><span>tokens of context fit in memory (target: 16k)</span></div>
+    <div class="fig"><b>~18 tok/s</b><span>average generation throughput</span></div>
+    <div class="fig"><b>44.6M</b><span>trainable parameters per QLoRA adapter (r=16)</span></div>
+  </div>
+
+  <h2 id="results"><span class="num">02 · EVALUATION</span>Tool use leads the base model; math and coding are now about even</h2>
+  <p>Each expert was evaluated on 200 held-out prompts with no overlap with its training data. The tool-use expert answers 152 correctly, against 129 for the base model. The math expert answers 188 against 184, and the coding expert 168 against 163. On 200 prompts both margins are small enough to be chance, so math and coding are best read as about even with the base model; the tool-use gain is the clear result.</p>
+  <div class="chart wide-ish">
+    <div class="hd"><strong>Correct answers: expert vs base model</strong>
+      
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="ft"><span><i style="background:repeating-linear-gradient(90deg,var(--mut) 0 3px,transparent 3px 4px);opacity:.55"></i>Ministral 3 8B base</span><span><i style="background:var(--org)"></i><i style="background:var(--teal);margin-left:-4px"></i><i style="background:var(--gold);margin-left:-4px"></i>Levante expert</span><span id="cnote">Each expert tested on 200 prompts.</span></div>
+  </div>
+  <p style="margin-top:26px">An earlier version of the coding and math experts, trained directly on the source datasets, scored below the base model: its coding answers were too terse and missed quirks in the tests, and its math answers had reasoning slips. Training on verified answers, described below, closed that gap.</p>
+  <h3>Training on verified answers</h3>
+  <p>The coding and math experts are trained with rejection sampling. The base model answers each training prompt, and only answers that pass automatic checks are kept, with up to two retries per miss. Each expert is then trained on the verified set.</p>
+  <div class="meters" id="meters">
+    <div class="meter"><div class="l"><b>Math</b><span>916 of 1,000 passed on the first attempt</span></div><div class="cells" data-n="916" data-of="1000" data-c="var(--gold)"></div></div>
+    <div class="meter"><div class="l"><b>Coding</b><span>420 of 718 passed on the first attempt</span></div><div class="cells" data-n="420" data-of="718" data-c="var(--org)"></div></div>
+    <small>Math: 952 verified answers kept from 1,000 problems; the expert scores 188 of 200 (base 184). Coding: 509 verified answers kept from 718 problems; the expert scores 168 of 200 (base 163).</small>
+  </div>
+
+  <h3>Evaluation setup</h3>
+  <dl class="spec">
+    <dt>Test sets</dt><dd>200 held-out prompts per expert, with no overlap with training data</dd>
+    <dt>Coding</dt><dd>MBPP problems, graded by running each problem's unit tests</dd>
+    <dt>Math</dt><dd>GSM8K word problems, graded on the final answer</dd>
+    <dt>Tool use</dt><dd>Held-out tool prompts, including cases where no call is needed</dd>
+    <dt>Baseline</dt><dd>Ministral 3 8B without adapters, on the same prompts</dd>
+    <dt>Training</dt><dd>QLoRA, rank 16, 4k sequence length, 1 epoch</dd>
+  </dl>
+
+  <h2 id="next"><span class="num">03 · ROADMAP</span>What's next</h2>
+  <h3>Agent harness</h3>
+  <p>Levante includes an agent harness: a terminal client and a local web chat that work with any OpenAI-compatible server. It passes a 41-test suite against a mock model but has not yet been run against the real model, and it is not yet public. Example usage against the mock model:</p>
+  <div class="term"><button class="copy" type="button" id="copy">Copy</button><pre id="cmds"><span class="c"># start a mock model to test against</span>
+<span class="p">$</span> levante-mock --port 9999 &amp;
+<span class="c"># chat in the terminal</span>
+<span class="p">$</span> levante --base-url http://127.0.0.1:9999/v1 --model mock
+<span class="c"># or open the web chat</span>
+<span class="p">$</span> levante-web</pre></div>
+
+  <h3>Design principles</h3>
+  <ul>
+    <li><b>Small by design.</b> A single 8B base model in 4-bit fits on one free GPU.</li>
+    <li><b>Modular experts.</b> Each skill is an independent adapter, so one can be improved without retraining the others.</li>
+    <li><b>Transparent evaluation.</b> Every score comes from held-out prompts, including results where an expert underperforms.</li>
+    <li><b>Zero-cost training.</b> All training to date ran on Kaggle's free T4s.</li>
+  </ul>
+
+  <h3>Roadmap</h3>
+  <ol>
+    <li>Validate the harness against the real model with adapters loaded.</li>
+    <li>Integrate the router with all three experts and evaluate the full system end to end.</li>
+    <li>Extend context length toward 16k tokens on free hardware.</li>
+  </ol>
+
+  <p style="margin-top:40px">Levante is an early-stage effort to show that a modular mixture of experts can be trained and evaluated entirely on free hardware.</p>
+  <p class="sign">Extra</p>
+</article>
+
+<section class="frame rule" aria-labelledby="meet">
+  <div class="pad cards-h"><h2 id="meet">Meet the experts</h2><p>Each expert is a QLoRA adapter on Ministral 3 8B. Scores are from the 200-prompt held-out evaluation.</p></div>
+  <div class="cards rule" id="cards"></div>
+</section>
+</main>
+
+<footer class="rule">
+  <div class="frame links">
+    <div class="fc"><h4>Levante</h4><ul><li><a href="index.html">Home page</a></li><li><a href="#results">Results</a></li><li><a href="#next">Roadmap</a></li></ul></div>
+    <div class="fc"><h4>Built with</h4><ul><li>Ministral 3 8B</li><li>QLoRA adapters</li><li>Kaggle free T4 GPUs</li></ul></div>
+    <div class="fc"><h4>About</h4><ul><li>A student project by Extra</li><li>In development, nothing to download yet</li><li>Not affiliated with Mistral AI</li></ul></div>
+  </div>
+  <div class="frame base rule" id="base" aria-hidden="true"></div>
+  <div class="frame pad small rule"><span>Levante, 2026</span><span>All scores are from Levante's own held-out evaluations.</span></div>
+</footer>
+
+<script>
+{
+const P={G:'#FFC845',A:'#FFA347',O:'#F9725B',C:'#F0546A',T:'#1EA4A8',D:'#0D5F8F'};
+const ICON=['..GGG..','.AAAAA.','OOOOOOO','CCCCCCC','.......','TTTTTTT','DDCCCDD'];
+const FONT={"L":["XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XX.....","XXXXXXX","XXXXXXX"],"E":["XXXXXXX","XXXXXXX","XX.....","XX.....","XXXXXX.","XXXXXX.","XX.....","XX.....","XXXXXXX","XXXXXXX"],"V":["XX....XX","XX....XX","XX....XX","XX....XX","XX....XX",".XX..XX.",".XX..XX.","..XXXX..","..XXXX..","...XX..."],"A":["..XXXX..",".XXXXXX.","XXX..XXX","XX....XX","XX....XX","XXXXXXXX","XXXXXXXX","XX....XX","XX....XX","XX....XX"],"N":["XX....XX","XXX...XX","XXX...XX","XXXX..XX","XX.XX.XX","XX.XX.XX","XX..XXXX","XX...XXX","XX...XXX","XX....XX"],"T":["XXXXXXXX","XXXXXXXX","...XX...","...XX...","...XX...","...XX...","...XX...","...XX...","...XX...","...XX..."]};
+const icon=(c,ox,oy)=>{let r='';ICON.forEach((row,y)=>[...row].forEach((k,x)=>{if(k!=='.')r+=`<rect x="${ox+x*c}" y="${oy+y*c}" width="${c}" height="${c}" fill="${P[k]}"/>`}));return r};
+const sprite=(rows,pal,c,ox,oy)=>{let r='';rows.forEach((row,y)=>[...row].forEach((k,x)=>{if(pal[k])r+=`<rect x="${ox+x*c}" y="${oy+y*c}" width="${c}" height="${c}" fill="${pal[k]}"/>`}));return r};
+document.querySelectorAll('svg.wm').forEach(el=>{
+  let r=icon(8,0,0),x=76;
+  for(const ch of 'LEVANTE'){const g=FONT[ch];g.forEach((row,y)=>[...row].forEach((v,i)=>{if(v==='X')r+=`<rect x="${x+i*4}" y="${8+y*4}" width="4" height="4" fill="currentColor"/>`}));x+=g[0].length*4+8}
+  el.setAttribute('viewBox','0 0 336 56');el.setAttribute('shape-rendering','crispEdges');el.innerHTML=r;
+});
+document.querySelectorAll('svg.ic').forEach(el=>{el.setAttribute('viewBox','0 0 56 56');el.setAttribute('shape-rendering','crispEdges');el.innerHTML=icon(8,0,0)});
+
+const SP={"pal":{"K":"#17131F","W":"#FFF6DE","w":"#D9D2C7","g":"#9A93A3","R":"#F0546A","r":"#C23A55","O":"#F9725B","A":"#FFA347","G":"#FFC845","Y":"#FFE7A8","T":"#1EA4A8","D":"#0D5F8F","B":"#8A5A3C"},"lighthouse":["....KKKK....","...KRRRrK...","..KRRRRRrK..","..KKKKKKKK..","..KYGYYGYK..","..KYGYYGYK..",".KKKKKKKKKK.","..KWWWWWwK..","..KWWWWWwK..","..KRRRRRrK..","..KRRRRRrK..","..KWWKKWwK..","..KWWKKWwK..",".KRRRRRRRrK.",".KRRRRRRRrK.",".KWWWWWWWwK.",".KWWWWWWWwK.",".KRRRRRRRrK.",".KRRRRRRRrK.","KWWWWKKWWWwK","KWWWKBBKWWwK","KWWWKBBKWWwK","KKKKKKKKKKKK"],"kite":[".....K.....","....KGK....","...KGGRK...","..KGGGRRK..",".KGGGGRRRK.","KGGGGKRRRRK",".KAAAKOOOK.","..KAAKOOK..","...KAKOK...","....KKK....",".....K....."],"gull":[".....KKK....","....KWWWK...","....KWKWWKKK","....KWWWWOOK",".KKKKWWWKKK.","KggggKWWWK..",".KgggggWWWK.","..KKgggWWWK.","....KKKKKK..",".....O..O..."],"term":["KKKKKKKKKKKKKK","KwwwwwwwwwwwwK","KwDDDDDDDDDDwK","KwDTDDDDDDDDwK","KwDDTDDDDDDDwK","KwDTDDGGGDDDwK","KwDDDDDDDDDDwK","KwwwwwwwwwwwwK","KKKKKKKKKKKKKK",".....KggK.....","...KKKKKKKK..."],"sock":["............G.","..KKKKKKKKKKK.","KKRRWWRRWWRRK.","KRRRWWRRWWRRK.","KKRRWWRRWWRRK.","..KKKKKKKKKKK.","............K.","............K.","............K.","............K.","............K.","............K.","............K.","...........KKK"],"boat":["......K......",".....KWK.....","....KWWK.....","...KWWWKK....","..KWWWWKGK...",".KWWWWWKGGK..","KWWWWWWKGGGK.","..KKKKKKKKKKK.","............K.",".KRRRRRRRRRK.","..KKKKKKKKK.."]};
+const spr=(name,s,ox,oy,r0=0,r1=1e9)=>{let r='';SP[name].forEach((row,y)=>(y<r0||y>=r1)?0:[...row].forEach((k,x)=>{if(SP.pal[k])r+=`<rect x="${Math.round(ox+x*s)}" y="${Math.round(oy+y*s)}" width="${s}" height="${s}" fill="${SP.pal[k]}"/>`}));return r};
+const SW=n=>Math.max(...SP[n].map(r=>r.length)),SH=n=>SP[n].length;
+const FLY=['K.....K','.K...K.','..KKK..'],FLY2=['.......','KK...KK','..KKK..'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAIN='index.html';
+const io=('IntersectionObserver' in window);
+if(!reduce&&io)document.documentElement.classList.add('js');
+
+/* read time from the article's words */
+{const n=document.getElementById('article').innerText.split(/\s+/).length;document.getElementById('rt').textContent=Math.max(1,Math.round(n/220))+' min read'}
+
+/* cover: the sun rising over the sea */
+const cover=document.getElementById('cover');
+const SKY=['#1b1526','#241a31','#33203d','#4b2643','#6c2d48','#93354e','#c2434f'];
+const CLOUD=['..XXXX......','.XXXXXXX.XX.','XXXXXXXXXXXX'];
+const drawCover=()=>{
+  const W=cover.clientWidth,H=cover.clientHeight;if(!W||!H)return;
+  const c=Math.max(3,Math.floor(H/64)),gw=Math.ceil(W/c),gh=Math.ceil(H/c);
+  const R=(x,y,w,h,f,a='')=>`<rect x="${x*c}" y="${y*c}" width="${w*c}" height="${h*c}" fill="${f}"${a}/>`;
+  const hz=Math.round(gh*.62);let o='';
+  /* stepped sky */
+  const bh=hz/SKY.length;SKY.forEach((f,i)=>{o+=R(0,Math.round(i*bh),gw,Math.ceil(bh)+1,f)});
+  /* stars in the top bands */
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<Math.round(gw/9);i++){const x=Math.floor(rnd()*gw),y=Math.floor(rnd()*bh*2.4);o+=R(x,y,1,1,'#FFF6DE',` class="st" style="--t:${(2+rnd()*3).toFixed(1)}s;--dl:-${(rnd()*3).toFixed(1)}s" opacity=".8"`)}
+  /* shooting stars, now and then */
+  for(let i=0;i<2;i++){const x=Math.round(gw*(.32+.36*i)),y=Math.max(2,Math.round(bh*(.3+i*.6)));let s='';for(let j=0;j<7;j++)s+=R(x+j,y-j,1,1,'#FFF6DE',` opacity="${(1-j*.13).toFixed(2)}"`);o+=`<g class="ss" style="--dx:${-Math.round(gw*.16)*c}px;--dy:${Math.round(gw*.08)*c}px;--dl:${(1.5+i*5.5).toFixed(1)}s">${s}</g>`}
+  /* sun: the logo's four sun rows, rising from below the horizon */
+  const k=Math.max(3,Math.round(gh*.075)),sx=Math.round(gw/2-3.5*k),sy=hz-4*k;
+  const dome=(ws,y0,f,op)=>ws.map((w,i)=>R(Math.round(sx+3.5*k-w*k/2),y0+i*k,w*k,k,f)).join('');
+  let sun=`<g class="glow" opacity=".07">${dome([5,9,11,13,13,13],sy-2*k,P.A)}</g><g class="glow" opacity=".12">${dome([5,7,9,9,9],sy-k,P.G)}</g>`;ICON.slice(0,4).forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')sun+=R(sx+x*k,sy+y*k,k,k,P[ch])}));
+  o+=`<g class="sun" style="--rise:${4*k*c}px">${sun}</g>`;
+  /* clouds */
+  [[.14,.16,2,'#4b2643',46],[.7,.1,2,'#33203d',60],[.42,.3,1,'#93354e',38]].forEach(([fx,fy,s,f,t])=>{let g='';const x0=Math.round(fx*gw),y0=Math.round(fy*hz);CLOUD.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='X')g+=R(x0+x*s,y0+y*s,s,s,f)}));o+=`<g class="cl" style="--t:${t}s;--dx:${Math.round(gw*.06)*c}px">${g}</g>`});
+  /* sea */
+  o+=R(0,hz,gw,2,P.T);o+=R(0,hz+2,gw,gh-hz-2,P.D);
+  for(let y=hz+4;y<gh;y+=3){const n=Math.round(gw/14);for(let i=0;i<n;i++){const x=Math.floor(rnd()*gw);o+=R(x,y,2+Math.floor(rnd()*3),1,'#1EA4A8',` opacity=".45"`)}}
+  /* sun's reflection */
+  const cols=[P.G,P.A,P.O,P.C];
+  for(let j=0,y=hz+2;y<gh;j++,y+=2){const w=Math.max(2,Math.round(7*k*(1-j*.09)));if(w<3)break;o+=R(Math.round(gw/2-w/2)+(j%2?1:-1),y,w,1,cols[Math.min(3,j>>1)],` class="gl" style="--t:${(1.6+j*.15).toFixed(2)}s;--dl:-${(j*.3).toFixed(1)}s"`)}
+  /* lighthouse on a rock */
+  const m=Math.max(1,Math.round(gh*.4/23)),lw=12*m,lx=gw-lw-Math.max(4,Math.round(gw*.07)),ly=hz+3-23*m;
+  o+=R(lx-3*m,hz,lw+6*m,2*m,'#17131F')+R(lx-5*m,hz+2*m,lw+10*m,2*m,'#241a31')+R(lx-2*m,hz+4*m,lw+4*m,m,'#17131F');
+  const bx=(lx+5.5*m)*c,by=(ly+4.5*m)*c,bl=Math.min(gw*.45,60*m)*c;
+  o+=`<polygon class="beam" style="transform-origin:${bx}px ${by}px" points="${bx},${by} ${bx-bl},${by-1.6*k*c} ${bx-bl},${by+.6*k*c}" fill="${P.G}" opacity=".22"/>`;
+  o+=spr('lighthouse',m*c,lx*c,ly*c);
+  /* boat */
+  const bs=Math.max(1,Math.round(gh*.2/11)),bxx=Math.max(3,Math.round(gw*.1));
+  o+=`<g class="boat" style="--s:${c}px">${spr('boat',bs*c,bxx*c,(hz+5-10*bs)*c)}</g>`;
+  /* gulls */
+  const fly=(rows,x,y)=>sprite(rows,{K:'#17131F'},c,x*c,y*c);
+  let g1='',g2='';[[.26,.46],[.31,.38],[.55,.5]].forEach(([fx,fy])=>{const x=Math.round(fx*gw),y=Math.round(fy*hz);g1+=fly(FLY,x,y);g2+=fly(FLY2,x,y)});
+  o+=`<g class="gulls" style="--fx:${Math.round(gw*.12)*c}px"><g class="w1">${g1}</g><g class="w2">${g2}</g></g>`;
+  cover.querySelector('svg')?.remove();
+  cover.insertAdjacentHTML('afterbegin',`<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`);
+};
+new ResizeObserver(drawCover).observe(cover);
+if(io)new IntersectionObserver(es=>es.forEach(e=>cover.classList.toggle('off',!e.isIntersecting))).observe(cover);
+
+/* results chart */
+const EX=[{n:'Tools',c:'var(--teal)',s200:[129,152]},{n:'Coding',c:'var(--org)',s200:[163,168]},{n:'Math',c:'var(--gold)',s200:[184,188]}];
+const rows=document.getElementById('rows'),cnote=document.getElementById('cnote');
+const drawRows=t=>{
+  const key='s'+t,max=+t;
+  rows.innerHTML=EX.map(e=>{const v=e[key],b=v[0],l=v[v.length-1],p3=v.length>2,d=l-b,sp=`grid-row:span ${p3?3:2}`;
+    const t=(w,st,lab)=>`<div class="trk"><i ${st} style="${w}"></i><em>${lab}</em></div>`,W=x=>`width:calc((100% - 96px)*${x/max})`;
+    return `<div class="row"><span class="nm" style="${sp}">${e.n}</span>${t(W(b),'class="b"',b+' base')}<span class="d ${d>=0?'up':'dn'}" style="${sp}" aria-label="${d>=0?'up':'down'} ${Math.abs(d)}">${d>=0?'+':'−'}${Math.abs(d)}</span>`+
+      t(`background:${e.c};`+W(l),'',l+' Levante')+'</div>'}).join('');
+  cnote.textContent='200 held-out prompts per expert.';
+};
+drawRows('200');
+document.querySelectorAll('.seg button').forEach(bt=>bt.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===bt));drawRows(bt.dataset.t);if(rows.classList.contains('in')){rows.classList.remove('in');void rows.offsetWidth;rows.classList.add('in')}}));
+
+/* verified-answer meters */
+document.querySelectorAll('.cells').forEach(el=>{
+  const N=matchMedia('(max-width:640px)').matches?40:50,on=Math.round(N*el.dataset.n/el.dataset.of);
+  el.setAttribute('role','img');el.setAttribute('aria-label',`${el.dataset.n} of ${el.dataset.of}`);
+  el.innerHTML=Array.from({length:N},(_,i)=>i<on?`<i class="on" style="background:${el.dataset.c};--k:${i}"></i>`:'<i></i>').join('');
+});
+
+/* scroll reveals */
+if(io){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}}),{threshold:.35});[rows,document.getElementById('meters')].forEach(el=>ob.observe(el))}
+
+/* copy the harness commands */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{const txt=document.getElementById('cmds').innerText.split('\n').filter(l=>l.startsWith('$')).map(l=>l.slice(2)).join('\n');try{await navigator.clipboard.writeText(txt);cp.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(document.getElementById('cmds'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected'}setTimeout(()=>cp.textContent='Copy',1600)});
+
+/* expert cards */
+const CARD=[
+  {n:'Coding',g:['..KKK..K','.K......','K.......','.K......','..KKK..K'],gc:P.O,chips:['QLoRA r=16','Rejection sampling','509 verified answers'],p:'Writes Python functions from a task description and its test cases.',data:'SelfOSS, OpenCodeInstruct',test:'MBPP',s:[163,168]},
+  {n:'Tools',g:['KK....KK','K.K..K.K','..KKKK..','..K..K..','..KKKK..'],gc:P.T,chips:['QLoRA r=16','1,500 examples','Knows when not to call'],p:'Selects a tool and writes the call, or answers directly when no tool is needed.',data:'Glaive, Hermes, When2Call',test:'Held-out tool prompts',s:[129,152]},
+  {n:'Math',g:['...K....','...K....','KKKKKKK.','...K....','...K....'],gc:P.G,chips:['QLoRA r=16','Rejection sampling','952 verified answers'],p:'Solves grade-school math word problems with step-by-step reasoning.',data:'GSM8K',test:'Held-out word problems',s:[184,188]}
+];
+document.getElementById('cards').innerHTML=CARD.map(e=>{const ic=`<svg class="ic" viewBox="0 0 56 56" shape-rendering="crispEdges" aria-hidden="true"><rect width="56" height="56" fill="${e.gc}"/>${sprite(e.g,{K:'#17131F'},5,8,15)}</svg>`;const d=e.s[1]-e.s[0];return `<div class="card lift" style="--c:${e.gc}">${ic}<h3>${e.n}</h3><div class="chips">${e.chips.map(c=>`<span>${c}</span>`).join('')}</div><p>${e.p}</p><dl><dt>Trained on</dt><dd>${e.data}</dd><dt>Tested on</dt><dd>${e.test}</dd><dt>Score</dt><dd>${e.s[1]} / 200 (base ${e.s[0]}, ${d>=0?'+':'−'}${Math.abs(d)})</dd></dl><a href="${MAIN}" target="_blank" rel="noopener"><span>Overview</span><span aria-hidden="true">→</span></a></div>`}).join('');
+
+/* article reveals: headings wipe in, blocks rise in, numbers count up */
+const cu=el=>{if(!el)return;const m=el.textContent.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/s);if(!m)return;const dec=(m[2].split('.')[1]||'').length,to=parseFloat(m[2].replace(/,/g,'')),fmt=n=>m[1]+n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3],t0=performance.now();el.textContent=fmt(0);const f=t=>{const k=Math.min(1,(t-t0)/1000);el.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(document.documentElement.classList.contains('js')){
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;rv.unobserve(el);el.classList.add('in');
+    const d=(+el.style.getPropertyValue('--i')||0)*80;
+    if(el.matches('.kr'))el.querySelectorAll('.cu').forEach((x,j)=>setTimeout(()=>cu(x),250+j*120));
+    if(el.matches('.fig'))setTimeout(()=>cu(el.querySelector('b')),d+150);
+    if(el.classList.contains('rv'))setTimeout(()=>el.classList.remove('rv'),1100+d)}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  const add=(q,cls)=>document.querySelectorAll(q).forEach((el,i)=>{el.classList.add(cls||'rv');if(!cls)el.style.setProperty('--i',i%4);rv.observe(el)});
+  add('.body h2','wipe');add('#meet','wipe');add('.body h3');add('.kr');add('.fig');add('.chart');add('.meters');add('.spec');add('.term');add('.body ul li');add('.body ol li');add('.card');
+}
+
+/* footer sunrise */
+const base=document.getElementById('base');
+const drawBase=()=>{
+  const W=base.clientWidth,H=base.clientHeight;if(!W||!H)return;
+  const bands=[P.G,P.A,P.O,P.C],bh=Math.round(H*.12);let o='';
+  const c=Math.floor((H-bh*4)/7.5);o+=icon(c,Math.round(W/2-c*3.5),H-bh*4-c*7);
+  bands.forEach((f,i)=>{o+=`<rect x="0" y="${H-bh*(4-i)}" width="${W}" height="${bh}" fill="${f}"/>`});
+  base.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">${o}</svg>`;
+};
+new ResizeObserver(drawBase).observe(base);
+}
+</script>
+<script>
+/* motion kit: pixel reading progress under the menu, current section lit in the menu, gentle scroll parallax */
+{
+const nav=document.querySelector('nav'),MJ=document.documentElement.classList.contains('js');
+const pr=document.createElement('div');pr.className='prog';pr.setAttribute('aria-hidden','true');pr.innerHTML='<i></i>';nav.append(pr);const pi=pr.firstChild;
+const spy=[...nav.querySelectorAll('a[href^="#"]:not(.logo):not(.cta)')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]).filter(x=>x[1]);
+let rq=0,lw=-1;
+const upd=()=>{rq=0;const d=document.documentElement,max=d.scrollHeight-innerHeight,y=scrollY,p=max>0?Math.min(1,Math.max(0,y/max)):0,w=Math.round(p*innerWidth/8)*8;
+  if(w!==lw){pi.style.width=w+'px';lw=w}
+  let cur=null;spy.forEach(([a,t])=>{if(t.getBoundingClientRect().top<innerHeight*.35)cur=a});
+  spy.forEach(([a])=>{if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  if(MJ)PAR(y)};
+const cov=document.getElementById('cover');
+const PAR=()=>{if(!cov)return;const r=cov.getBoundingClientRect(),k=Math.max(-1,Math.min(1,((innerHeight-r.top)/(innerHeight+r.height))*2-1));cov.style.setProperty('--py',Math.round(k*28/4)*4)};
+const ask=()=>{if(!rq)rq=requestAnimationFrame(upd)};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);upd();
+}
+</script>
+
+</html>
